@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Profile Card</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card">
+        <div class="profile-image">
+            <img id="avatar" src="" alt="GitHub Profile Picture">
+        </div>
+
+        <h2 id="name">Loading...</h2>
+        <p id="username">@username</p>
+
+        <div class="stats">
+            <div>
+                <h3 id="followers">0</h3>
+                <p>Followers</p>
+            </div>
+
+            <div>
+                <h3 id="following">0</h3>
+                <p>Following</p>
+            </div>
+        </div>
+
+        <p id="message">Fetching GitHub profile...</p>
+    </div>
+
+<script>
+    const requestUrl = 'https://api.github.com/users/abdulrehman1610'
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', requestUrl)
+    xhr.onreadystatechange = function(){
+        console.log(xhr.readyState);
+        if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+
+            const data = JSON.parse(this.responseText);
+
+            console.log(data);
+
+            document.querySelector('#avatar').src = data.avatar_url;
+
+            document.querySelector('#name').textContent =
+                data.name || data.login;
+
+            document.querySelector('#username').textContent =
+                '@' + data.login;
+
+            document.querySelector('#followers').textContent =
+                data.followers;
+
+            document.querySelector('#following').textContent =
+                data.following;
+
+            document.querySelector('#message').textContent =
+                'GitHub profile loaded successfully!';
+
+        } else {
+
+            document.querySelector('#message').textContent =
+                'Failed to load GitHub profile.';
+
+        }
+        }
+    }
+    xhr.send();
+</script>
+</body>
+</html>
